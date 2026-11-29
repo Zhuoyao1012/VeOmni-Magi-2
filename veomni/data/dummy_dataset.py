@@ -319,6 +319,31 @@ class WanT2VDataset(Dataset):
         ]
 
 
+class Magi2Dataset(Dataset):
+    """Synthetic packed MAGI-2 samples matching ``tests/toy_config/magi2_toy/config.json``.
+
+    Each sample holds video (2x2x2 tokens), audio and text tokens with the preview data
+    proxy's coordinate and time-embedding conventions. Audio length varies by index so
+    packed micro-batches have unequal segments. Targets are random (wiring objective).
+    """
+
+    TOY_DIMS = {"video_in_channels": 16, "audio_in_channels": 24, "text_in_channels": 40, "time_channel_dim": 16}
+
+    def __init__(self, size: int = 16) -> None:
+        self.size = size
+
+    def __len__(self) -> int:
+        return self.size
+
+    def __getitem__(self, index: int) -> List[Dict[str, "torch.Tensor"]]:
+        from types import SimpleNamespace
+
+        from veomni.models.diffusers.magi2.magi2_transformer.synthetic import build_synthetic_sample
+
+        sample = build_synthetic_sample(SimpleNamespace(**self.TOY_DIMS), seed=index, audio_len=3 + index % 3)
+        return [sample]
+
+
 class QwenImageDataset(Dataset):
     """
     Generates ready-to-use Qwen-Image transformer inputs for FSDP2 smoke tests.
@@ -386,6 +411,8 @@ def build_dummy_dataset(task_type: str, size: int, max_seq_len: int) -> "Dataset
         return DummyQwen3OmniMoeDataset(size=size, seq_length=max_seq_len, patch_size=16)
     elif task_type == "wan_t2v":
         return WanT2VDataset(size=size)
+    elif task_type == "magi2":
+        return Magi2Dataset(size=size)
     elif task_type == "qwen_image":
         return QwenImageDataset(size=size)
     elif task_type == "qwen_image_padding":

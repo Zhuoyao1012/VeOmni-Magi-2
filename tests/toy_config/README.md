@@ -36,3 +36,14 @@ Keep backend choices, parallel world sizes, input shapes, numerical tolerances
 and round-trip assertions in the tests. A smaller fixture must not implicitly
 remove the model structure or kernel shapes a test intends to cover; tests for
 specific kernel dimensions should declare those dimensions explicitly.
+
+## MAGI-2 toy
+
+`magi2_toy` keeps the release's layer-type pattern at reduced width: four layers
+with dense three-modality layers at both ends (0, 3) and head-indexed MoE layers
+between them (1, 2). `ffn_hidden_size` is explicit because the release formula
+yields zero for small hidden sizes. Channel widths (video 16, audio 24, text 40,
+time 16) are mirrored by `Magi2Dataset` in `veomni/data/dummy_dataset.py`; change
+them together. Reference parity uses separate, larger dimensions defined in
+`scripts/magi2/capture_reference.py`, because the reference Triton MoE and FA3
+kernels require MoE head width 64 and attention head_dim 64.

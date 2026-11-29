@@ -1,0 +1,22 @@
+{
+  "model_type": "Magi2Transformer",
+  "architectures": ["Magi2TransformerModel"],
+  "num_layers": 4,
+  "hidden_size": 64,
+  "head_dim": 32,
+  "num_query_groups": 2,
+  "video_in_channels": 16,
+  "audio_in_channels": 24,
+  "text_in_channels": 40,
+  "ffn_hidden_size": 128,
+  "mm_layers": [0, 3],
+  "moe_layers": [1, 2],
+  "num_stream": 4,
+  "time_channel_dim": 16,
+  "moe_num_heads": 2,
+  "moe_num_experts": 8,
+  "moe_top_k": 2,
+  "moe_expert_intermediate_size": 32,
+  "moe_shared_expert_intermediate_size": 32,
+  "moe_modality_specific_expert_intermediate_size": 32
+}

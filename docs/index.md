@@ -78,6 +78,7 @@ examples/minimax_h3.md
 examples/minimax_h3_smoke_test.md
 examples/minimax_m3_vl.md
 examples/minimax_h3_image.md
+examples/magi2.md
 examples/hunyuanvideo15.md
 examples/wan2.1.md
 examples/wan2.1_I2V_1.3B.md
